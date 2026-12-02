@@ -121,11 +121,12 @@ for line in io.lines() do
   local robot_x = nil
 
   for char in line:gmatch("%S") do
-    if char == "@" then
+    local c = char
+    if c == "@" then
       robot = Coords.new(#chars + 1, #rows + 1)
-      char = "."
+      c = "."
     end
-    chars[#chars + 1] = char
+    chars[#chars + 1] = c
   end
 
   if #chars == 0 then break end -- empty line
