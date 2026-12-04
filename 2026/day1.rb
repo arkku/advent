@@ -4,7 +4,7 @@
 identifier_count = {}
 identifier_count.default = 0
 
-$stdin.each_line.map do |line|
+$stdin.each_line do |line|
   identifier_count[line.to_i] += 1
 end
 

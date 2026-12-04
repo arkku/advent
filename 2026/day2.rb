@@ -13,7 +13,7 @@ class Robot
   # @param program [Array<String>]
   def initialize(program)
     if program.kind_of? String
-      @program = program.strip.split('')
+      @program = program.strip.chars
     else
       @program = program
     end
