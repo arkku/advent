@@ -8,25 +8,32 @@ class Button
   # @param label [String]
   def initialize(label)
     @label = label.strip("[] \n").freeze
+
+    @function =
+      case @label
+      when 'bksp'
+        -> number { number / 10 }
+      when 'oct'
+        -> number { number.to_s(8).to_i }
+      when /^\*/
+        digit = @label[1..].to_i
+        -> number { number * digit }
+      when /^\//
+        digit = @label[1..].to_i
+        -> number { number / digit }
+      when /->/
+        fields = @label.split('->')
+        -> number { number.to_s.gsub(*fields).to_i }
+      else
+        digit = @label.to_i
+        -> number { (number * 10) + digit }
+      end
   end
 
   # @param number [Integer]
   # @return [Integer]
   def apply(number)
-    case @label
-    when 'bksp'
-      number.to_s.sub(/.$/, '').to_i
-    when 'oct'
-      number.to_s(8).to_i
-    when /^\*/
-      number * (@label[1..].to_i)
-    when /^\//
-      number / (@label[1..].to_i)
-    when /->/
-      number.to_s.gsub(*(@label.split('->'))).to_i
-    else
-      number = (number * 10) + @label.to_i
-    end
+    @function.call(number)
   end
 
   # @return [String]
