@@ -55,7 +55,7 @@ end
 seen = {}
 seen[0] = []
 
-0.upto(3) do |button_count|
+1.upto(3) do |button_count|
   buttons.repeated_permutation(button_count) do |combination|
     number = combination.inject(0) do |number, button|
       button.apply(number)
