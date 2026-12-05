@@ -25,11 +25,7 @@ class Button
     when /->/
       number.to_s.gsub(*(@label.split('->'))).to_i
     else
-      if number && number != 0
-        number = "#{number}#{@label}".to_i
-      else
-        number = @label.to_i
-      end
+      number = (number * 10) + @label.to_i
     end
   end
 
